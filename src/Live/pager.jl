@@ -159,7 +159,7 @@ function make_scrollbar(pager, i, Δi)
     scrollbar = vLine(scrollbar_lines; style = "white on_white")
 
     scroll_range = pager.tot_lines - Δi
-    p = iszero(scroll_range) ? 0.0 : i / scroll_range
+    p = scroll_range > 0 ? i / scroll_range : 0.0
     scrollbar_center = p * (page_lines) |> round |> Int
     nspaces_above = max(0, scrollbar_center - scrollbar_lines_half) |> round |> Int
     nspaces_below = max(0, page_lines - scrollbar_lines - nspaces_above) |> round |> Int
