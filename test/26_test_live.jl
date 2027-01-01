@@ -212,6 +212,16 @@ end
 # ---------------------------------------------------------------------------- #
 
 @testset "Pager" begin
+    @testset "content fits on one page" begin
+        for n in (4, 5)
+            text = join(["line $i" for i in 1:n], "\n")
+            pager = Pager(text; height = 10, width = 80)
+            @test pager.tot_lines == n
+            @test pager.page_lines == 5
+            @test !isempty(string(frame(pager)))
+        end
+    end
+
     txt =
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor\nincididunt ut labore et dolore magna aliqua.\nUt enim ad minim veniam, quis nostrud exercitation\nullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in\nvoluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserun\n mollit anim id est laborum."^5
 
